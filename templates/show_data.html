@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Base</title>
+
+</head>
+<body>
+    <table border="black">       
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Gmail</th>
+                <th>Salary</th>
+                <th>Option</th>
+             </tr>
+        </thead>
+        <tbody>      
+             {% for item in data %}
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.email }}</td>
+                <td>{{ item.salary }}</td>
+                <td>
+                    <button>
+                        <a href="/remove/{{ item.id }} " style="border: 1px solid black; padding: 2px; background-color: white; text-decoration: none;">Remove emp</a>
+                        <a href="/promote/{{ item.id }} " style="border: 1px solid black; padding: 2px; background-color: white;text-decoration: none;">Promote 1.10</a>
+                    </button>
+                </td>
+            </tr> 
+            {% endfor %}
+        </tbody>
+
+        <Button type="submit" id="add"><a href="/">Add emp </a></Button>
+        <br><br>
+    </table>
+</body>
+</html>
